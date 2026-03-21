@@ -5,6 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Netcracker Recruit</title>
+  <!-- DNS prefetch + preconnect for faster CDN loading -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Preload critical scripts -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.production.min.js" as="script" crossorigin />
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/react-dom@17.0.2/umd/react-dom.production.min.js" as="script" crossorigin />
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/recharts@2.1.16/umd/Recharts.js" as="script" crossorigin />
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -71,10 +82,17 @@
 <body>
   <div id="nc-db-banner">&#9888; Supabase not configured — using local storage only</div>
   <div id="nc-loader">
-    <div style="display:flex;gap:8px;margin-bottom:8px">
+    <img src="icon-192.png" alt="NC" style="width:56px;height:56px;border-radius:14px;margin-bottom:16px;opacity:0.85" onerror="this.style.display='none'" />
+    <div style="font-size:18px;font-weight:800;color:#f1f5f9;margin-bottom:4px;font-family:'DM Sans',sans-serif">Netcracker Recruit</div>
+    <div style="font-size:12px;color:#334155;margin-bottom:20px;font-family:'DM Sans',sans-serif">Talent Acquisition Hub</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
       <div class="nc-dot"></div><div class="nc-dot"></div><div class="nc-dot"></div>
     </div>
-    <div style="font-size:13px;color:#475569" id="nc-status">Loading Netcracker Recruit...</div>
+    <div style="font-size:12px;color:#334155;font-family:'DM Sans',sans-serif" id="nc-status">Loading...</div>
+    <!-- Progress bar -->
+    <div style="width:200px;height:2px;background:#1e293b;border-radius:2px;margin-top:16px;overflow:hidden">
+      <div id="nc-progress" style="height:100%;background:#14b8a6;border-radius:2px;width:0%;transition:width 0.4s ease"></div>
+    </div>
   </div>
   <div id="nc-error"></div>
   <div id="root"></div>
@@ -161,7 +179,14 @@
       ERRBOX.innerHTML = '<h2>&#9888; ' + title + '</h2><pre style="white-space:pre-wrap;word-break:break-all">' + String(detail) + '</pre>';
     }
   }
-  function setStatus(msg) { if (STATUS) STATUS.textContent = msg; }
+  var _progress = 0;
+  function setStatus(msg) {
+    if (STATUS) STATUS.textContent = msg;
+  }
+  function setProgress(pct) {
+    var bar = document.getElementById('nc-progress');
+    if (bar) bar.style.width = pct + '%';
+  }
 
   /* ── 4. Global error handler — ignores ResizeObserver ─────────────── */
   window.onerror = function(msg, src, line, col, err) {
@@ -192,7 +217,7 @@ Check internet connection and reload.');
   }, 15000);
 
   /* ── 6. CDN check ──────────────────────────────────────────────────── */
-  setStatus('Checking libraries...');
+  setStatus('Checking libraries...'); setProgress(30);
   var missing = [];
   if (typeof React    === 'undefined') missing.push('React');
   if (typeof ReactDOM === 'undefined') missing.push('ReactDOM');
@@ -211,7 +236,7 @@ Check internet connection and reload.');
     if (banner) banner.style.display = 'block';
   }
 
-  setStatus('Starting application...');
+  setStatus('Starting application...'); setProgress(60);
 
   /* ── 7. React / Recharts destructure ───────────────────────────────── */
   var useState        = React.useState;
@@ -2462,11 +2487,13 @@ function App() {
       React.createElement(ErrorBoundary, null, React.createElement(App))
     );
 
+    setProgress(90);
     var pollTimer = setInterval(function() {
       if (ROOT && ROOT.childElementCount > 0) {
         clearInterval(pollTimer);
         clearTimeout(hardTimer);
-        hideLoader();
+        setProgress(100);
+        setTimeout(hideLoader, 200);
       }
     }, 100);
 

@@ -1,62 +1,87 @@
-// Netcracker Recruit v3.0 — Service Worker (Email OTP Build)
-const CACHE_NAME = 'nc-recruit-v3-otp';
-const CDN_CACHE  = 'nc-recruit-cdn-v3-otp';
+// Netcracker Recruit v3.1 — Optimised Service Worker
+// Caches EVERYTHING so second load is instant (offline too)
 
+const CACHE_APP = 'nc-app-v3';
+const CACHE_CDN = 'nc-cdn-v3';
+
+// App files - cache immediately on install
 const APP_FILES = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './service-worker.js'
 ];
 
-const CDN_FILES = [
-  'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap',
-  'https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.production.min.js',
-  'https://cdn.jsdelivr.net/npm/react-dom@17.0.2/umd/react-dom.production.min.js',
-  'https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js',
-  'https://cdn.jsdelivr.net/npm/recharts@2.1.16/umd/Recharts.js'
+// CDN libraries - cache on first load
+const CDN_ORIGINS = [
+  'cdn.jsdelivr.net',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
 ];
 
-self.addEventListener('install', function(event) {
+// ── Install: cache app shell immediately ─────────────────────
+self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
-    Promise.all([
-      caches.open(CACHE_NAME).then(c => c.addAll(APP_FILES)),
-      caches.open(CDN_CACHE).then(c => c.addAll(CDN_FILES).catch(() => {}))
-    ]).then(() => self.skipWaiting())
+    caches.open(CACHE_APP)
+      .then(cache => cache.addAll(APP_FILES))
+      .catch(() => {})
   );
 });
 
-self.addEventListener('activate', function(event) {
+// ── Activate: delete old caches ──────────────────────────────
+self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(k => k !== CACHE_NAME && k !== CDN_CACHE)
+        keys.filter(k => k !== CACHE_APP && k !== CACHE_CDN)
             .map(k => caches.delete(k))
       )
     ).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', function(event) {
-  var url = event.request.url;
-  if (url.includes('cdn.jsdelivr.net') || url.includes('fonts.google')) {
+// ── Fetch: smart caching strategy ────────────────────────────
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  const isCDN = CDN_ORIGINS.some(o => url.hostname.includes(o));
+  const isApp = url.pathname.includes('NC-Talent-Recruit') || url.hostname.includes('github.io');
+  const isSupabase = url.hostname.includes('supabase.co');
+
+  // Supabase API calls: always network (real-time data)
+  if (isSupabase) return;
+
+  // CDN files: cache-first (they never change)
+  if (isCDN) {
     event.respondWith(
-      caches.match(event.request).then(cached =>
-        cached || fetch(event.request).then(res => {
-          var clone = res.clone();
-          caches.open(CDN_CACHE).then(c => c.put(event.request, clone));
+      caches.match(event.request).then(cached => {
+        if (cached) return cached;
+        return fetch(event.request).then(res => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_CDN).then(c => c.put(event.request, clone));
+          }
           return res;
-        })
-      )
+        }).catch(() => cached);
+      })
     );
     return;
   }
-  event.respondWith(
-    fetch(event.request).then(res => {
-      var clone = res.clone();
-      caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
-      return res;
-    }).catch(() => caches.match(event.request))
-  );
+
+  // App files: stale-while-revalidate (fast + fresh)
+  if (isApp) {
+    event.respondWith(
+      caches.open(CACHE_APP).then(cache =>
+        cache.match(event.request).then(cached => {
+          const fetchPromise = fetch(event.request).then(res => {
+            if (res.ok) cache.put(event.request, res.clone());
+            return res;
+          }).catch(() => cached);
+          return cached || fetchPromise;
+        })
+      )
+    );
+  }
 });
