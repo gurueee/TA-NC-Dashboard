@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head><title>Supabase Test</title></head>
+<body style="background:#0a0f1e;color:#e2e8f0;font-family:sans-serif;padding:40px">
+<h2>Supabase Connection Test</h2>
+<div id="result" style="margin-top:20px;padding:20px;border-radius:8px;background:#0f172a;font-size:14px">Testing...</div>
+
+<script>
+  // Supabase config
+  var SUPABASE_URL = 'https://opksybfncrncuhooyohk.supabase.co';
+  var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wa3N5YmZuY3JuY3Vob295b2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwOTY3OTksImV4cCI6MjA4OTY3Mjc5OX0.Yg2E0vODPcJ6xju7Ly4eeh8lLkx-ZIzPp2aV-UW4R2k';
+
+  var box = document.getElementById('result');
+
+  function show(msg, color) {
+    box.style.borderLeft = '4px solid ' + color;
+    box.innerHTML = msg;
+  }
+
+  show('⏳ Connecting to Supabase...', '#f59e0b');
+
+  fetch(SUPABASE_URL + '/rest/v1/nc_records?limit=1', {
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY
+    }
+  })
+  .then(function(res) {
+    if (res.ok) {
+      return res.json().then(function(data) {
+        show(
+          '✅ <b style="color:#22c55e">Supabase Connected!</b><br><br>' +
+          '🔗 URL: ' + SUPABASE_URL + '<br>' +
+          '📊 Records found: ' + data.length + '<br><br>' +
+          '<span style="color:#64748b">Database is working correctly.</span>',
+          '#22c55e'
+        );
+      });
+    } else {
+      return res.text().then(function(t) {
+        show('❌ <b style="color:#ef4444">Connection Failed</b><br><br>Status: ' + res.status + '<br>' + t, '#ef4444');
+      });
+    }
+  })
+  .catch(function(e) {
+    show('❌ <b style="color:#ef4444">Network Error</b><br><br>' + e.message, '#ef4444');
+  });
+</script>
+</body>
+</html>
