@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Netcracker Recruit</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
@@ -11,64 +11,64 @@
   <meta name="apple-mobile-web-app-title" content="NC Recruit" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <meta name="theme-color" content="#0a0f1e" />
-  <meta name="mobile-web-app-capable" content="yes" />
 
-  <!-- React 17.0.2 + ReactDOM 17.0.2 -->
+  <!-- React 17.0.2 -->
   <script crossorigin src="https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/recharts@2.1.16/umd/Recharts.js"></script>
 
-  <!-- ╔══════════════════════════════════════════════════════╗
-       ║  SUPABASE CONFIGURATION — UPDATE THESE TWO VALUES  ║
-       ╚══════════════════════════════════════════════════════╝
-       After creating your Supabase project:
-       1. Go to supabase.com → your project → Settings → API
-       2. Copy "Project URL"  → paste below as SUPABASE_URL
-       3. Copy "anon public"  → paste below as SUPABASE_KEY  -->
+  <!-- SUPABASE CONFIG — replace with your values -->
   <script>
     window.SUPABASE_URL = 'https://opksybfncrncuhooyohk.supabase.co';
-    window.SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wa3N5YmZuY3JuY3Vob295b2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwOTY3OTksImV4cCI6MjA4OTY3Mjc5OX0.Yg2E0vODPcJ6xju7Ly4eeh8lLkx-ZIzPp2aV-UW4R2k ';
+    window.SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wa3N5YmZuY3JuY3Vob295b2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwOTY3OTksImV4cCI6MjA4OTY3Mjc5OX0.Yg2E0vODPcJ6xju7Ly4eeh8lLkx-ZIzPp2aV-UW4R2k';
   </script>
 
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html,body,#root{height:100%}
-    body{background:#0a0f1e;color:#e2e8f0;font-family:'DM Sans',system-ui,sans-serif}
+    body{background:#0a0f1e;color:#e2e8f0;font-family:'DM Sans',system-ui,sans-serif;
+         -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
     ::-webkit-scrollbar{width:6px;height:6px}
     ::-webkit-scrollbar-track{background:#0a0f1e}
     ::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
     select option{background:#0f172a}
     input[type=number]::-webkit-inner-spin-button{opacity:.5}
-    #nc-loader{position:fixed;inset:0;background:#0a0f1e;display:flex;flex-direction:column;
-      align-items:center;justify-content:center;z-index:9999;gap:14px}
-    .nc-dot{width:10px;height:10px;border-radius:50%;background:#14b8a6;animation:nc-pulse 1.2s ease-in-out infinite}
-    .nc-dot:nth-child(2){animation-delay:.2s}.nc-dot:nth-child(3){animation-delay:.4s}
-    @keyframes nc-pulse{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
-    #nc-error{display:none;position:fixed;inset:0;background:#0f172a;color:#fca5a5;
-      font-size:13px;padding:40px;z-index:9998;white-space:pre-wrap;overflow:auto;font-family:monospace}
-    #nc-error h2{color:#ef4444;font-size:16px;margin-bottom:12px;font-family:'DM Sans',sans-serif}
+    /* Prevent iOS zoom on inputs */
+    input,select,textarea{font-size:16px!important}
+    /* Mobile grid */
     @media(max-width:768px){
-      button{min-height:40px}
-      select,input{font-size:16px!important}
       [style*="grid-template-columns: repeat(6"]{grid-template-columns:repeat(2,1fr)!important}
       [style*="grid-template-columns: repeat(3"]{grid-template-columns:repeat(2,1fr)!important}
       [style*="grid-template-columns: repeat(2"]{grid-template-columns:1fr!important}
     }
-    #nc-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#0f172a;
-      border-top:1px solid #1e293b;z-index:500;height:60px;align-items:stretch}
-    .nc-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      background:none;border:none;cursor:pointer;color:#64748b;font-size:10px;
-      font-family:'DM Sans',sans-serif;gap:3px;padding:4px 2px;-webkit-tap-highlight-color:transparent}
+    /* Loader */
+    #nc-loader{position:fixed;inset:0;background:#0a0f1e;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;z-index:9999;gap:14px}
+    .nc-dot{width:10px;height:10px;border-radius:50%;background:#14b8a6;
+      animation:nc-pulse 1.2s ease-in-out infinite}
+    .nc-dot:nth-child(2){animation-delay:.2s}.nc-dot:nth-child(3){animation-delay:.4s}
+    @keyframes nc-pulse{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+    /* Error box */
+    #nc-error{display:none;position:fixed;inset:0;background:#0f172a;color:#fca5a5;
+      font-size:13px;padding:24px;z-index:9998;overflow:auto;font-family:monospace}
+    #nc-error h2{color:#ef4444;font-size:16px;margin-bottom:10px;font-family:'DM Sans',sans-serif}
+    /* DB banner */
+    #nc-db-banner{display:none;position:fixed;top:0;left:0;right:0;background:#f59e0b;
+      color:#0f172a;font-size:12px;font-weight:700;text-align:center;padding:8px;z-index:1000}
+    /* Bottom nav */
+    #nc-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;
+      background:#0f172a;border-top:1px solid #1e293b;z-index:500;height:60px;align-items:stretch}
+    .nc-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;background:none;border:none;cursor:pointer;color:#64748b;
+      font-family:'DM Sans',sans-serif;gap:3px;padding:4px 2px;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation}
     .nc-nav-btn.active{color:#14b8a6}
-    .nc-nav-btn .icon{font-size:20px}
-    .nc-nav-btn .label{font-size:9px;font-weight:600;letter-spacing:.03em}
-    #nc-db-banner{display:none;position:fixed;top:0;left:0;right:0;background:#f59e0b;color:#0f172a;
-      font-size:12px;font-weight:600;text-align:center;padding:8px;z-index:1000}
+    .nc-nav-btn .icon{font-size:20px}.nc-nav-btn .label{font-size:9px;font-weight:600}
   </style>
 </head>
 <body>
-  <div id="nc-db-banner">⚠ Supabase not configured — using local storage only. See setup guide.</div>
+  <div id="nc-db-banner">&#9888; Supabase not configured — using local storage only</div>
   <div id="nc-loader">
     <div style="display:flex;gap:8px;margin-bottom:8px">
       <div class="nc-dot"></div><div class="nc-dot"></div><div class="nc-dot"></div>
@@ -77,106 +77,193 @@
   </div>
   <div id="nc-error"></div>
   <div id="root"></div>
-
   <div id="nc-bottom-nav">
     <button class="nc-nav-btn" id="btn-dashboard" onclick="ncNav('dashboard')">
-      <span class="icon">&#10765;</span><span class="label">Dashboard</span>
-    </button>
+      <span class="icon">&#9783;</span><span class="label">Dashboard</span></button>
     <button class="nc-nav-btn" id="btn-records" onclick="ncNav('records')">
-      <span class="icon">&#9776;</span><span class="label">Records</span>
-    </button>
+      <span class="icon">&#9776;</span><span class="label">Records</span></button>
     <button class="nc-nav-btn" id="btn-add" onclick="ncNav('add')" style="color:#14b8a6">
-      <span class="icon" style="font-size:28px;margin-top:-4px">&#43;</span><span class="label">Add</span>
-    </button>
+      <span class="icon" style="font-size:26px">&#43;</span><span class="label">Add</span></button>
     <button class="nc-nav-btn" id="btn-analytics" onclick="ncNav('analytics')">
-      <span class="icon">&#9670;</span><span class="label">Analytics</span>
-    </button>
+      <span class="icon">&#9670;</span><span class="label">Analytics</span></button>
     <button class="nc-nav-btn" id="btn-ta" onclick="ncNav('ta')">
-      <span class="icon">&#128100;</span><span class="label">TA View</span>
-    </button>
+      <span class="icon">&#128100;</span><span class="label">TA View</span></button>
   </div>
 
 <script>
 (function () {
-  /* Suppress ResizeObserver false-positives from Recharts */
-  var _origRO = window.ResizeObserver;
-  if (_origRO) {
-    window.ResizeObserver = function(cb) {
-      return new _origRO(function(entries, obs) { try { cb(entries, obs); } catch(e){} });
-    };
-    window.ResizeObserver.prototype = _origRO.prototype;
-  }
-  var _ce = console.error;
-  console.error = function() {
-    var a = Array.prototype.slice.call(arguments);
-    if (a[0] && typeof a[0]==='string' && a[0].indexOf('ResizeObserver')!==-1) return;
-    _ce.apply(console, a);
+  /* ── SUPPRESS ResizeObserver — all possible delivery paths ────────── */
+
+  // Path 1: Wrap ResizeObserver constructor so callbacks never throw
+  try {
+    var _RO = window.ResizeObserver;
+    if (_RO) {
+      window.ResizeObserver = function(cb) {
+        return new _RO(function(entries, obs) {
+          window.requestAnimationFrame(function() {
+            try { cb(entries, obs); } catch(e) {}
+          });
+        });
+      };
+      window.ResizeObserver.prototype = _RO.prototype;
+    }
+  } catch(e) {}
+
+  // Path 2: console patches
+  var _isRO = function(v) {
+    return typeof v === 'string' && v.indexOf('ResizeObserver') !== -1;
+  };
+  ['error','warn','log'].forEach(function(m) {
+    var orig = console[m];
+    console[m] = function() { if (!_isRO(arguments[0])) orig.apply(console, arguments); };
+  });
+
+  // Path 3: addEventListener for error events at window level
+  var _origAEL = window.addEventListener.bind(window);
+  window.addEventListener = function(type, handler, opts) {
+    if (type === 'error') {
+      var wrapped = function(event) {
+        if (event && event.message && _isRO(event.message)) {
+          event.stopImmediatePropagation && event.stopImmediatePropagation();
+          event.preventDefault && event.preventDefault();
+          return false;
+        }
+        return handler.call(this, event);
+      };
+      return _origAEL(type, wrapped, opts);
+    }
+    return _origAEL(type, handler, opts);
   };
 
+  // Path 4: Direct window.onerror (set BEFORE our app onerror below)
+  window.onerror = function(msg) {
+    if (_isRO(msg)) return true;
+    return false;
+  };
+
+  /* ── 3. Error display ──────────────────────────────────────────────── */
   var ROOT   = document.getElementById('root');
   var LOADER = document.getElementById('nc-loader');
   var STATUS = document.getElementById('nc-status');
   var ERRBOX = document.getElementById('nc-error');
 
   function hideLoader() {
-    if (LOADER) { LOADER.style.opacity='0'; setTimeout(function(){ LOADER.style.display='none'; },300); }
+    if (LOADER) {
+      LOADER.style.opacity = '0';
+      setTimeout(function() { LOADER.style.display = 'none'; }, 300);
+    }
   }
   function showError(title, detail) {
     hideLoader();
-    if (ERRBOX) { ERRBOX.style.display='block'; ERRBOX.innerHTML='<h2>&#9888; '+title+'</h2><pre>'+detail+'</pre>'; }
+    if (ERRBOX) {
+      ERRBOX.style.display = 'block';
+      ERRBOX.innerHTML = '<h2>&#9888; ' + title + '</h2><pre style="white-space:pre-wrap;word-break:break-all">' + String(detail) + '</pre>';
+    }
   }
-  function setStatus(msg) { if(STATUS) STATUS.textContent=msg; }
+  function setStatus(msg) { if (STATUS) STATUS.textContent = msg; }
 
+  /* ── 4. Global error handler — ignores ResizeObserver ─────────────── */
   window.onerror = function(msg, src, line, col, err) {
-    if (typeof msg==='string' && msg.indexOf('ResizeObserver')!==-1) return true;
-    if (typeof msg==='string' && msg.indexOf('Script error')!==-1 && !line) return true;
-    showError('Runtime Error',(msg||'Unknown')+(src?'\nSource: '+src:'')+(line?'\nLine: '+line:'')+(err&&err.stack?'\n\n'+err.stack:''));
+    if (_isRO(msg)) return true;
+    if (typeof msg === 'string' && msg.indexOf('Script error') !== -1 && !line) return true;
+    showError('Runtime Error',
+      (msg || 'Unknown') +
+      (src  ? '\nSource: ' + src  : '') +
+      (line ? '\nLine: '   + line : '') +
+      (err  && err.stack ? '\n\n' + err.stack : ''));
     return true;
   };
   window.onunhandledrejection = function(e) {
-    var r=e.reason;
-    showError('Promise Error',((r&&r.message)||String(r))+(r&&r.stack?'\n\n'+r.stack:''));
+    var r = e.reason;
+    if (_isRO(r && r.message)) return;
+    if (_isRO(String(r))) return;
+    showError('Promise Error',
+      ((r && r.message) || String(r)) +
+      (r && r.stack ? '\n\n' + r.stack : ''));
   };
 
+  /* ── 5. Hard timeout ───────────────────────────────────────────────── */
   var hardTimer = setTimeout(function() {
-    if (!ROOT||!ROOT.childElementCount) showError('Timeout','App did not load in 15s. Check internet and reload.');
+    if (!ROOT || !ROOT.childElementCount) {
+      showError('Timeout', 'App did not load in 15s.
+Check internet connection and reload.');
+    }
   }, 15000);
 
+  /* ── 6. CDN check ──────────────────────────────────────────────────── */
   setStatus('Checking libraries...');
-  var missing=[];
-  if(typeof React==='undefined') missing.push('React');
-  if(typeof ReactDOM==='undefined') missing.push('ReactDOM');
-  if(typeof Recharts==='undefined') missing.push('Recharts');
-  if(missing.length){ clearTimeout(hardTimer); showError('CDN Load Failed','Missing: '+missing.join(', ')+'. Check internet and reload.'); return; }
+  var missing = [];
+  if (typeof React    === 'undefined') missing.push('React');
+  if (typeof ReactDOM === 'undefined') missing.push('ReactDOM');
+  if (typeof Recharts === 'undefined') missing.push('Recharts');
+  if (missing.length) {
+    clearTimeout(hardTimer);
+    showError('Libraries Failed to Load',
+      'Missing: ' + missing.join(', ') + '
+Check internet connection and reload.');
+    return;
+  }
 
-  /* Show banner if Supabase not configured */
-  if (!window.SUPABASE_URL || window.SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+  /* Show DB banner if Supabase not configured */
+  if (!window.SUPABASE_URL || window.SUPABASE_URL.indexOf('YOUR_PROJECT_ID') !== -1) {
     var banner = document.getElementById('nc-db-banner');
-    if (banner) banner.style.display='block';
+    if (banner) banner.style.display = 'block';
   }
 
   setStatus('Starting application...');
 
-  var useState=React.useState,useEffect=React.useEffect,useMemo=React.useMemo,
-      useCallback=React.useCallback,useRef=React.useRef;
-  var BarChart=Recharts.BarChart,Bar=Recharts.Bar,XAxis=Recharts.XAxis,
-      YAxis=Recharts.YAxis,CartesianGrid=Recharts.CartesianGrid,Tooltip=Recharts.Tooltip,
-      Legend=Recharts.Legend,PieChart=Recharts.PieChart,Pie=Recharts.Pie,Cell=Recharts.Cell,
-      ResponsiveContainer=Recharts.ResponsiveContainer,LineChart=Recharts.LineChart,Line=Recharts.Line;
+  /* ── 7. React / Recharts destructure ───────────────────────────────── */
+  var useState        = React.useState;
+  var useEffect       = React.useEffect;
+  var useMemo         = React.useMemo;
+  var useCallback     = React.useCallback;
+  var useRef          = React.useRef;
 
-  var ErrorBoundary=function(p){React.Component.call(this,p);this.state={hasError:false};};
-  ErrorBoundary.prototype=Object.create(React.Component.prototype);
-  ErrorBoundary.getDerivedStateFromError=function(e){return{hasError:true,error:e};};
-  ErrorBoundary.prototype.componentDidCatch=function(e,i){
-    if(e&&e.message&&e.message.indexOf('ResizeObserver')!==-1)return;
-    showError('Render Error',e.message+(e.stack?'\n\n'+e.stack:'')+(i&&i.componentStack?'\n\nComponent:'+i.componentStack:''));
+  var BarChart            = Recharts.BarChart;
+  var Bar                 = Recharts.Bar;
+  var XAxis               = Recharts.XAxis;
+  var YAxis               = Recharts.YAxis;
+  var CartesianGrid       = Recharts.CartesianGrid;
+  var Tooltip             = Recharts.Tooltip;
+  var Legend              = Recharts.Legend;
+  var PieChart            = Recharts.PieChart;
+  var Pie                 = Recharts.Pie;
+  var Cell                = Recharts.Cell;
+  var ResponsiveContainer = Recharts.ResponsiveContainer;
+  var LineChart           = Recharts.LineChart;
+  var Line                = Recharts.Line;
+
+  /* ── 8. React ErrorBoundary ────────────────────────────────────────── */
+  var ErrorBoundary = function(props) {
+    React.Component.call(this, props);
+    this.state = { hasError: false };
   };
-  ErrorBoundary.prototype.render=function(){return this.state.hasError?null:this.props.children;};
+  ErrorBoundary.prototype = Object.create(React.Component.prototype);
+  ErrorBoundary.getDerivedStateFromError = function() { return { hasError: true }; };
+  ErrorBoundary.prototype.componentDidCatch = function(e, info) {
+    if (e && e.message && e.message.indexOf('ResizeObserver') !== -1) return;
+    showError('Render Error',
+      (e ? e.message : 'Unknown') +
+      (e && e.stack ? '
 
-  if(!ReactDOM.createRoot){
-    ReactDOM.createRoot=function(c){return{render:function(el){ReactDOM.render(el,c);} };};
+' + e.stack : '') +
+      (info && info.componentStack ? '
+
+Component:
+' + info.componentStack : ''));
+  };
+  ErrorBoundary.prototype.render = function() {
+    return this.state.hasError ? null : this.props.children;
+  };
+
+  /* ── 9. createRoot polyfill (React 17) ────────────────────────────── */
+  if (!ReactDOM.createRoot) {
+    ReactDOM.createRoot = function(container) {
+      return { render: function(el) { ReactDOM.render(el, container); } };
+    };
   }
 
+  /* ── 10. Mount app ─────────────────────────────────────────────────── */
   try {
  function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
 
@@ -1591,21 +1678,127 @@ function TAPartnerDashboard({ partnerName, records }) {
 
 // ─── TA PARTNER PORTAL ────────────────────────────────────────────────────────
 function TAPartnerPortal({ taPartners, workAreas, records, onSave, onUpdateLists, onEdit, onDelete, onBack }) {
-  const [step, setStep]   = useState('select'); // 'select' | 'main'
+  const [step, setStep]     = useState('select'); // 'select' | 'email' | 'otp' | 'main'
   const [partner, setPartner] = useState('');
-  const [view, setView]   = useState('add');    // 'add' | 'dashboard'
+  const [email, setEmail]   = useState('');
+  const [otp, setOtp]       = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpError, setOtpError] = useState('');
+  const [otpLoading, setOtpLoading] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+  const [view, setView]     = useState('add');
   const [editRec, setEditRec] = useState(null);
   const [submitted, setSubmitted] = useState(false);
 
   const todayEditable = records.filter(r => r.taPartner === partner && isToday(r));
 
+  // Supabase OTP helpers
+  const SB_URL = window.SUPABASE_URL || '';
+  const SB_KEY = window.SUPABASE_KEY || '';
+
+  const sendOTP = async () => {
+    if (!email || !email.includes('@')) { setOtpError('Please enter a valid email address.'); return; }
+    setOtpLoading(true); setOtpError('');
+    try {
+      if (SB_URL && !SB_URL.includes('YOUR_PROJECT_ID')) {
+        // Supabase built-in email OTP (Magic Link OTP)
+        const res = await fetch(SB_URL + '/auth/v1/otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + SB_KEY,
+          },
+          body: JSON.stringify({
+            email,
+            create_user: true,
+            options: { shouldCreateUser: true }
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.msg || err.error_description || 'Failed to send OTP. Check your email address.');
+        }
+      } else {
+        // Demo mode — no Supabase configured
+        console.log('DEMO MODE: OTP would be sent to', email);
+      }
+      setOtpSent(true);
+      setCountdown(60);
+      const timer = setInterval(() => {
+        setCountdown(c => { if (c <= 1) { clearInterval(timer); return 0; } return c - 1; });
+      }, 1000);
+    } catch(e) {
+      setOtpError(e.message || 'Failed to send OTP. Please try again.');
+    }
+    setOtpLoading(false);
+  };
+
+  const verifyOTP = async () => {
+    if (!otp || otp.length < 6) { setOtpError('Please enter the 6-digit OTP from your email.'); return; }
+    setOtpLoading(true); setOtpError('');
+    try {
+      if (SB_URL && !SB_URL.includes('YOUR_PROJECT_ID')) {
+        const res = await fetch(SB_URL + '/auth/v1/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + SB_KEY,
+          },
+          body: JSON.stringify({ email, token: otp, type: 'email' }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.msg || err.error_description || 'Invalid OTP. Please check and try again.');
+        }
+      } else {
+        // Demo mode
+        if (otp !== '123456') throw new Error('Demo mode — use OTP: 123456');
+      }
+      setStep('main');
+    } catch(e) {
+      setOtpError(e.message || 'Invalid OTP. Please try again.');
+      setOtp('');
+    }
+    setOtpLoading(false);
+  };
+
+  const cardStyle = {
+    background:'#0f172a', border:'1px solid #1e293b', borderRadius:16,
+    padding:36, width:400, maxWidth:'95vw', boxShadow:'0 24px 60px rgba(0,0,0,0.5)'
+  };
+  const btnPrimary = (enabled) => ({
+    width:'100%', padding:'13px', fontSize:15, fontWeight:800, borderRadius:8,
+    border:'none', cursor: enabled ? 'pointer' : 'not-allowed',
+    background: enabled ? '#14b8a6' : '#1e293b',
+    color: enabled ? '#0f172a' : '#475569',
+    boxShadow: enabled ? '0 0 20px rgba(20,184,166,0.4)' : 'none',
+    transition:'all 0.2s', letterSpacing:'0.01em',
+  });
+  const pageWrap = {
+    minHeight:'100vh', background:'#0a0f1e', display:'flex', flexDirection:'column',
+    alignItems:'center', justifyContent:'center', fontFamily:"'DM Sans', system-ui, sans-serif"
+  };
+  const logoBlock = (
+    React.createElement('div', { style: { textAlign:'center', marginBottom:24 },}
+      , React.createElement('img', { src: LOGO_FULL_SRC, alt: "Netcracker", style: { width:140, marginBottom:14, filter:'brightness(0.9)' },} )
+    )
+  );
+  const backLink = (
+    React.createElement('div', { style: { marginTop:18, textAlign:'center' },}
+      , React.createElement('span', { style: { fontSize:12, color:'#334155', cursor:'pointer', textDecoration:'underline' }, onClick: onBack,}, "← Back to Home"   )
+    )
+  );
+
+  // ── STEP 1: Select Name ───────────────────────────────────────────────────
   if(step === 'select') {
     return (
-      React.createElement('div', { style: { minHeight:'100vh', background:'#0a0f1e', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', fontFamily:"'DM Sans', system-ui, sans-serif" },}
+      React.createElement('div', { style: pageWrap,}
         , React.createElement('style', null, `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap'); *{box-sizing:border-box;} select option{background:#0f172a;}`)
-        , React.createElement('div', { style: { background:'#0f172a', border:'1px solid #1e293b', borderRadius:16, padding:40, width:400, maxWidth:'95vw', boxShadow:'0 24px 60px rgba(0,0,0,0.5)' },}
-          , React.createElement('div', { style: { textAlign:'center', marginBottom:28 },}
-            , React.createElement('div', { style: { width:52, height:52, borderRadius:12, background:'rgba(20,184,166,0.15)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:26, margin:'0 auto 14px' },}, "👤")
+        , React.createElement('div', { style: cardStyle,}
+          , logoBlock
+          , React.createElement('div', { style: { textAlign:'center', marginBottom:24 },}
             , React.createElement('div', { style: { fontSize:20, fontWeight:800, color:'#f1f5f9' },}, "TA Partner Sign In"   )
             , React.createElement('div', { style: { fontSize:13, color:'#64748b', marginTop:5 },}, "Select your name to continue"    )
           )
@@ -1618,21 +1811,143 @@ function TAPartnerPortal({ taPartners, workAreas, records, onSave, onUpdateLists
             , React.createElement('option', { value: "",}, "— Select your name —"    )
             , taPartners.map(p => React.createElement('option', { key: p, value: p,}, p))
           )
-          , React.createElement('button', {
-            style: {
-              width:'100%', padding:'13px', fontSize:15, fontWeight:800, borderRadius:8, border:'none', cursor: partner ? 'pointer' : 'not-allowed',
-              background: partner ? '#14b8a6' : '#1e293b',
-              color: partner ? '#0f172a' : '#475569',
-              boxShadow: partner ? '0 0 20px rgba(20,184,166,0.4)' : 'none',
-              transition:'all 0.2s',
-              letterSpacing:'0.01em',
-            },
-            onClick: () => { if(partner) setStep('main'); },}
-
+          , React.createElement('button', { style: btnPrimary(!!partner), onClick: () => { if(partner) setStep('email'); },}
             , partner ? `Continue as ${partner} →` : 'Select your name above'
           )
-          , React.createElement('div', { style: { marginTop:18, textAlign:'center' },}
-            , React.createElement('span', { style: { fontSize:12, color:'#334155', cursor:'pointer', textDecoration:'underline' }, onClick: onBack,}, "← Back to Home"   )
+          , backLink
+        )
+      )
+    );
+  }
+
+  // ── STEP 2: Enter Email ───────────────────────────────────────────────────
+  if(step === 'email') {
+    return (
+      React.createElement('div', { style: pageWrap,}
+        , React.createElement('style', null, `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap'); *{box-sizing:border-box;}`)
+        , React.createElement('div', { style: cardStyle,}
+          , logoBlock
+          , React.createElement('div', { style: { textAlign:'center', marginBottom:24 },}
+            , React.createElement('div', { style: { width:52, height:52, borderRadius:14, background:'rgba(20,184,166,0.12)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:26, margin:'0 auto 14px' },}, "✉️")
+            , React.createElement('div', { style: { fontSize:20, fontWeight:800, color:'#f1f5f9' },}, "Verify Your Email"  )
+            , React.createElement('div', { style: { fontSize:13, color:'#64748b', marginTop:6, lineHeight:1.6 },}, "Enter your registered email address."
+                  , React.createElement('br', null), "A 6-digit OTP will be sent instantly."
+
+            )
+            , React.createElement('div', { style: { display:'inline-flex', alignItems:'center', gap:6, marginTop:10,
+              background:'rgba(20,184,166,0.1)', borderRadius:6, padding:'5px 12px' },}
+              , React.createElement('span', { style: { fontSize:16 },}, "👤")
+              , React.createElement('span', { style: { fontSize:13, color:'#14b8a6', fontWeight:700 },}, partner)
+            )
+          )
+          , React.createElement('label', { style: { ...S.label, marginBottom:6 },}, "Your Email Address"  )
+          , React.createElement('input', {
+            style: { ...S.input, fontSize:16, padding:'12px 14px', marginBottom:otpError ? 8 : 16,
+              borderRadius:8 },
+            type: "email",
+            inputMode: "email",
+            placeholder: "yourname@netcracker.com",
+            value: email,
+            onChange: e => { setEmail(e.target.value.trim()); setOtpError(''); },
+            onKeyDown: e => { if(e.key==='Enter') sendOTP(); },}
+          )
+          , otpError && (
+            React.createElement('div', { style: { color:'#ef4444', fontSize:12, marginBottom:12, textAlign:'center',
+              background:'rgba(239,68,68,0.08)', borderRadius:6, padding:'8px' },}, "⚠ "
+               , otpError
+            )
+          )
+          , React.createElement('button', { style: btnPrimary(email.includes('@') && !otpLoading), onClick: sendOTP, disabled: otpLoading,}
+            , otpLoading ? '⏳ Sending OTP...' : '📧 Send OTP to Email →'
+          )
+          , React.createElement('div', { style: { marginTop:14, display:'flex', justifyContent:'center' },}
+            , React.createElement('span', { style: { fontSize:12, color:'#475569', cursor:'pointer' },
+              onClick: () => { setStep('select'); setOtpError(''); setEmail(''); },}, "← Change Name"
+
+            )
+          )
+          , (!SB_URL || SB_URL.includes('YOUR_PROJECT_ID')) && (
+            React.createElement('div', { style: { marginTop:16, background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.3)',
+              borderRadius:8, padding:'10px 14px', fontSize:12, color:'#f59e0b', textAlign:'center', lineHeight:1.6 },}, "⚠️ "
+               , React.createElement('b', null, "Demo Mode" ), " — Supabase not configured."    , React.createElement('br', null), "Use any email → OTP: "
+                   , React.createElement('b', { style: { fontSize:16, letterSpacing:'0.1em' },}, "123456")
+            )
+          )
+        )
+      )
+    );
+  }
+
+  // Auto-advance from email to otp step when OTP sent
+  useEffect(() => {
+    if(otpSent && step === 'email') setStep('otp');
+  }, [otpSent, step]);
+
+  // ── STEP 3: Enter OTP ─────────────────────────────────────────────────────
+  if(step === 'otp') {
+    return (
+      React.createElement('div', { style: pageWrap,}
+        , React.createElement('style', null, `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap'); *{box-sizing:border-box;}`)
+        , React.createElement('div', { style: cardStyle,}
+          , logoBlock
+          , React.createElement('div', { style: { textAlign:'center', marginBottom:24 },}
+            , React.createElement('div', { style: { width:52, height:52, borderRadius:14, background:'rgba(20,184,166,0.12)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:26, margin:'0 auto 14px' },}, "🔐")
+            , React.createElement('div', { style: { fontSize:20, fontWeight:800, color:'#f1f5f9' },}, "Enter OTP" )
+            , React.createElement('div', { style: { fontSize:13, color:'#64748b', marginTop:6, lineHeight:1.6 },}, "We sent a 6-digit code to"
+
+            )
+            , React.createElement('div', { style: { fontSize:14, color:'#14b8a6', fontWeight:700, marginTop:4 },}, email)
+            , React.createElement('div', { style: { fontSize:12, color:'#475569', marginTop:4 },}, "Check your inbox (and spam folder)"     )
+          )
+
+          , React.createElement('label', { style: { ...S.label, marginBottom:6 },}, "6-Digit OTP" )
+          , React.createElement('input', {
+            style: { ...S.input, fontSize:28, padding:'16px 14px', marginBottom: otpError ? 8 : 16,
+              textAlign:'center', letterSpacing:'0.5em', fontWeight:800, color:'#14b8a6',
+              background:'#0a0f1e', borderColor: otpError ? '#ef4444' : '#334155' },
+            type: "text",
+            inputMode: "numeric",
+            pattern: "[0-9]*",
+            maxLength: 6,
+            placeholder: "· · · · · ·"     ,
+            value: otp,
+            onChange: e => {
+              const v = e.target.value.replace(/\D/g,'').slice(0,6);
+              setOtp(v); setOtpError('');
+              if(v.length === 6) setTimeout(verifyOTP, 100); // auto-submit when 6 digits
+            },
+            onKeyDown: e => { if(e.key==='Enter') verifyOTP(); },}
+          )
+          , otpError && (
+            React.createElement('div', { style: { color:'#ef4444', fontSize:12, marginBottom:12, textAlign:'center',
+              background:'rgba(239,68,68,0.08)', borderRadius:6, padding:'8px' },}, "⚠ "
+               , otpError
+            )
+          )
+          , React.createElement('button', { style: btnPrimary(otp.length===6 && !otpLoading), onClick: verifyOTP, disabled: otpLoading,}
+            , otpLoading ? '⏳ Verifying...' : '✅ Verify & Sign In'
+          )
+
+          , React.createElement('div', { style: { marginTop:16, display:'flex', justifyContent:'space-between', alignItems:'center' },}
+            , React.createElement('span', { style: { fontSize:12, color:'#334155', cursor:'pointer' },
+              onClick: () => { setStep('email'); setOtpSent(false); setOtp(''); setOtpError(''); },}, "← Change Email"
+
+            )
+            , countdown > 0 ? (
+              React.createElement('span', { style: { fontSize:12, color:'#475569' },}, "Resend in "  , countdown, "s")
+            ) : (
+              React.createElement('span', { style: { fontSize:12, color:'#14b8a6', cursor:'pointer', fontWeight:600 },
+                onClick: () => { setOtp(''); setOtpError(''); setOtpSent(false); sendOTP(); },}, "🔄 Resend OTP"
+
+              )
+            )
+          )
+
+          , (!SB_URL || SB_URL.includes('YOUR_PROJECT_ID')) && (
+            React.createElement('div', { style: { marginTop:16, background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.3)',
+              borderRadius:8, padding:'10px 14px', fontSize:12, color:'#f59e0b', textAlign:'center', lineHeight:1.6 },}, "⚠️ "
+               , React.createElement('b', null, "Demo Mode" ), " — OTP: "   , React.createElement('b', { style: { fontSize:16, letterSpacing:'0.1em' },}, "123456")
+            )
           )
         )
       )
@@ -1785,7 +2100,7 @@ function ManagerLogin({ onSuccess, onBack }) {
         )
         , React.createElement('label', { style: { ...S.label, marginBottom:6 },}, "Password")
         , React.createElement('input', { style: { ...S.input, fontSize:16, padding:'11px 14px', marginBottom:8, letterSpacing:'0.2em', borderColor: err?'#ef4444':'#334155' },
-          type: "password", value: pw, onChange: e=>{setPw(e.target.value);setErr(false);}, onKeyDown: e=>{if(e.key==='Enter')attempt();}, placeholder: "••••", autoFocus: true,} )
+          type: "password", value: pw, onChange: e=>{setPw(e.target.value);setErr(false);}, onKeyDown: e=>{if(e.key==='Enter')attempt();}, placeholder: "••••",} )
         , err && React.createElement('div', { style: { color:'#ef4444', fontSize:12, marginBottom:8, textAlign:'center' },}, "Incorrect password. Please try again."    )
         , React.createElement('button', { onClick: attempt,
           style: { width:'100%', padding:'12px', fontSize:15, fontWeight:800, borderRadius:8, border:'none', background:'#6366f1', color:'#fff', cursor:'pointer', boxShadow:'0 0 20px rgba(99,102,241,0.4)', marginTop:4 },}, "Unlock →"
@@ -2140,34 +2455,47 @@ function App() {
   );
 }
 
-    var reactRoot=ReactDOM.createRoot(ROOT);
-    reactRoot.render(React.createElement(ErrorBoundary,null,React.createElement(App)));
-    var t=setInterval(function(){
-      if(ROOT&&ROOT.childElementCount>0){clearInterval(t);clearTimeout(hardTimer);hideLoader();}
-    },100);
+    var reactRoot = ReactDOM.createRoot(ROOT);
+    reactRoot.render(
+      React.createElement(ErrorBoundary, null, React.createElement(App))
+    );
+
+    var pollTimer = setInterval(function() {
+      if (ROOT && ROOT.childElementCount > 0) {
+        clearInterval(pollTimer);
+        clearTimeout(hardTimer);
+        hideLoader();
+      }
+    }, 100);
+
   } catch(e) {
     clearTimeout(hardTimer);
-    showError('Startup Error',e.message+(e.stack?'\n\n'+e.stack:''));
+    showError('Startup Error', e.message + (e.stack ? '
+
+' + e.stack : ''));
   }
+
 })();
 </script>
 
 <script>
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){
-      navigator.serviceWorker.register('./service-worker.js').catch(function(){});
+  /* Service Worker */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./service-worker.js').catch(function() {});
     });
   }
-  function checkMobile(){
-    var nav=document.getElementById('nc-bottom-nav');
-    if(nav) nav.style.display=window.innerWidth<=768?'flex':'none';
+  /* Mobile bottom nav */
+  function checkMobile() {
+    var nav = document.getElementById('nc-bottom-nav');
+    if (nav) nav.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
   }
-  window.addEventListener('resize',checkMobile);
-  window.addEventListener('load',function(){setTimeout(checkMobile,500);});
-  function ncNav(view){
-    document.querySelectorAll('.nc-nav-btn').forEach(function(b){b.classList.remove('active');});
-    var a=document.getElementById('btn-'+view);
-    if(a)a.classList.add('active');
+  window.addEventListener('resize', checkMobile);
+  window.addEventListener('load', function() { setTimeout(checkMobile, 600); });
+  function ncNav(view) {
+    document.querySelectorAll('.nc-nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    var a = document.getElementById('btn-' + view);
+    if (a) a.classList.add('active');
   }
 </script>
 </body>
