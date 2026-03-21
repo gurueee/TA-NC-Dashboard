@@ -21,8 +21,8 @@
 
   <!-- SUPABASE CONFIG — replace with your values -->
   <script>
-    window.SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-    window.SUPABASE_KEY = 'YOUR_ANON_PUBLIC_KEY';
+    window.SUPABASE_URL = 'https://opksybfncrncuhooyohk.supabase.co';
+    window.SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wa3N5YmZuY3JuY3Vob295b2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwOTY3OTksImV4cCI6MjA4OTY3Mjc5OX0.Yg2E0vODPcJ6xju7Ly4eeh8lLkx-ZIzPp2aV-UW4R2k';
   </script>
 
   <style>
@@ -1801,7 +1801,7 @@ function TAPartnerPortal({ taPartners, workAreas, records, onSave, onUpdateLists
           , logoBlock
           , React.createElement('div', { style: { textAlign:'center', marginBottom:24 },}
             , React.createElement('div', { style: { fontSize:20, fontWeight:800, color:'#f1f5f9' },}, "TA Partner Sign In"   )
-            , React.createElement('div', { style: { fontSize:13, color:'#64748b', marginTop:5 },}, "Select your name to continue"    )
+            , React.createElement('div', { style: { fontSize:13, color:'#64748b', marginTop:5 },}, "Step 1 of 3 — Select your name"    )
           )
           , React.createElement('label', { style: { ...S.label, marginBottom:6 },}, "Your Name" )
           , React.createElement('select', {
@@ -1813,7 +1813,7 @@ function TAPartnerPortal({ taPartners, workAreas, records, onSave, onUpdateLists
             , taPartners.map(p => React.createElement('option', { key: p, value: p,}, p))
           )
           , React.createElement('button', { style: btnPrimary(!!partner), onClick: () => { if(partner) setStep('email'); },}
-            , partner ? `Continue as ${partner} →` : 'Select your name above'
+            , partner ? `Next: Verify Email →` : 'Select your name above'
           )
           , backLink
         )
